@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>JOA GESTION</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div id="login">
+  <h2>Connexion</h2>
+
+  <input id="user" placeholder="Utilisateur"><br><br>
+  <input id="pass" type="password" placeholder="Mot de passe"><br><br>
+
+  <button onclick="login()">Se connecter</button>
+
+  <p id="loginErreur" style="color:red;"></p>
+</div>
+
+
+<h1>JOA GESTION</h1>
+
+<button onclick="show('clients')">Clients</button>
+<button onclick="show('produits')">Produits</button>
+<button onclick="show('fournisseur')">fOURNISSEURS</button>
+<button onclick="show('historique')">Ventes & Achats</button>
+<button onclick="imprimerFacture()">Imprimer / PDF</button>
+<button onclick="logout()">Déconnexion</button>
+
+
+
+
+<hr>
+
+<div id="clients" class="box">
+  <h2>Clients</h2>
+  <input id="clientNom" placeholder="Nom client">
+  <button onclick="addClient()">Ajouter</button>
+  <ul id="listClients"></ul>
+</div>
+
+<div id="fournisseur" class="box">
+  <h2>fournisseur</h2>
+  <input id="fournisseurNom" placeholder="Nom fournisseur">
+  <button onclick="addfournisseur()">Ajouter</button>
+  <ul id="listfournisseur"></ul>
+</div>
+
+<div id="produits" class="box">
+  <h2>Produits</h2>
+  <input id="prodNom" placeholder="Nom produit">
+  <input id="prodPrix" placeholder="Prix">
+  <button onclick="addProduit()">Ajouter</button>
+  <ul id="listProduits"></ul>
+</div>
+
+<script src="script.js"></script>
+<div id="facture" class="box">
+  <h2>Facture</h2>
+
+  <label>Client :</label><br>
+  <select id="factClient"></select><br><br>
+
+  <label>Produit :</label><br>
+  <select id="factProduit" onchange="majPrix()"></select><br><br>
+
+  <label>Prix :</label><br>
+  <input id="factPrix" disabled><br><br>
+
+  <label>Quantité :</label><br>
+  <input id="factQte" type="number" value="1" oninput="calculTotal()"><br><br>
+
+  <h3>Total : <span id="factTotal">0</span> DT</h3>
+
+  <button onclick="enregistrerFacture()">Enregistrer facture</button>
+</div>
+
+<button onclick="show('facture')">Facture</button>
+<div id="historique" class="box">
+  <h2>Historique Ventes & Achats</h2>
+
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Client / Fournisseur</th>
+        <th>Produit</th>
+        <th>Qté</th>
+        <th>Total (DT)</th>
+      </tr>
+    </thead>
+    <tbody id="tableHistorique"></tbody>
+  </table>
+
+  <h3>Total Ventes : <span id="totalVentes">0</span> DT</h3>
+  <h3>Total Achats : <span id="totalAchats">0</span> DT</h3>
+</div>
+
+</body>
+</html>
